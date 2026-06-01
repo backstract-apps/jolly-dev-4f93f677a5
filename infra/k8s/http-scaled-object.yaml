@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jolly-dev-4f93f677a5-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-a5d0b4-coll-ab846de8d5ca4ee49d741b96466c2183/ # e.g. /infallible-naveen-... jolly-dev-4f93f677a5/
+  scaleTargetRef:
+    name: jolly-dev-4f93f677a5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jolly-dev-4f93f677a5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

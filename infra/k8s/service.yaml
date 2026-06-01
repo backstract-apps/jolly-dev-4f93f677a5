@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jolly-dev-4f93f677a5-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: jolly-dev-4f93f677a5
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
